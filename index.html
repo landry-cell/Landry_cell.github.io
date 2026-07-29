@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CER Ouezzinville Nord: Temple Philadelphie - Bienvenue à la Maison</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Font Awesome CDN pour les icônes spécifiques et marques -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- PWA & Compatibilité iOS / Android / Linux -->
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Philadelphie">
+    <link rel="apple-touch-icon" href="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=192&h=192&fit=crop">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        church: {
+                            50: '#f4f7fa',
+                            100: '#e6edf4',
+                            500: '#1e3a8a',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            800: '#1e293b',
+                            gold: '#d97706',
+                            goldhover: '#b45309'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-hero {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.95) 0%, rgba(15, 23, 42, 0.9) 100%), url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+        .chat-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Notifications Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md w-full px-4 pointer-events-none"></div>
+
+    <!-- Barre d'annonce en haut -->
+    <div class="bg-church-gold text-white text-xs sm:text-sm py-2 px-4 text-center font-medium flex items-center justify-center gap-2">
+        <i data-lucide="radio" class="w-4 h-4 animate-pulse"></i>
+        <span>Prochain culte en direct : <strong>Dimanche à 08h00</strong></span>
+        <button onclick="scrollToLive()" class="underline hover:text-slate-100 ml-2 font-bold cursor-pointer">Regarder le direct sur le site</button>
+    </div>
+
+    <!-- En-tête / Barre de navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-church-500 flex items-center justify-center text-white font-bold text-xl shadow-md">
+                        <i class="fa-solid fa-cross text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold text-slate-900 tracking-tight block leading-tight">Temple Philadelphie</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-widest font-semibold block">CER Ouezzinville Nord</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Desktop -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-slate-600 text-sm">
+                    <a href="#accueil" class="hover:text-church-600 transition">Accueil</a>
+                    <a href="#live" class="hover:text-church-600 transition flex items-center gap-1.5">
+                        <span class="relative flex h-2.5 w-2.5">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                        </span> Direct sur le Site
+                    </a>
+                    <a href="#mediatheque" class="hover:text-church-600 transition flex items-center gap-1">
+                        <i data-lucide="film" class="w-4 h-4 text-amber-500"></i> Médiathèque
+                    </a>
+                    <a href="#evenements" class="hover:text-church-600 transition">Agenda</a>
+                    <a href="#prieres" class="hover:text-church-600 transition">Prière</a>
+                    <a href="#contact" class="hover:text-church-600 transition">Contact</a>
+                </nav>
+
+                <!-- Boutons d'action -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button id="pwa-install-btn-desktop" onclick="installPWA()" class="hidden bg-amber-500 hover:bg-amber-600 text-slate-950 px-3.5 py-2.5 rounded-xl font-bold transition flex items-center gap-2 text-xs shadow-md animate-bounce">
+                        <i data-lucide="download" class="w-4 h-4"></i> Installer l'Application
+                    </button>
+                    <button onclick="openStudioModal()" class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2.5 rounded-xl font-semibold shadow-sm transition flex items-center gap-2 text-xs">
+                        <i data-lucide="video" class="w-4 h-4 text-red-400"></i> Studio / Lancer un Live
+                    </button>
+                    <button onclick="openDonateModal()" class="bg-church-gold hover:bg-church-goldhover text-white px-5 py-2.5 rounded-xl font-semibold shadow-sm transition flex items-center gap-2 text-sm">
+                        <i data-lucide="heart" class="w-4 h-4"></i> Faire un Don
+                    </button>
+                </div>
+
+                <!-- Bouton Menu Mobile -->
+                <button id="menu-btn" onclick="toggleMobileMenu()" class="md:hidden text-slate-700 hover:text-church-600 focus:outline-none p-2">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Déroulant Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <button id="pwa-install-btn-mobile" onclick="installPWA()" class="hidden w-full bg-amber-500 hover:bg-amber-600 text-slate-950 py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 text-xs shadow">
+                <i data-lucide="download" class="w-4 h-4"></i> Installer sur mon appareil (PWA)
+            </button>
+            <a href="#accueil" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 font-medium">Accueil</a>
+            <a href="#live" onclick="toggleMobileMenu()" class="block py-2 text-red-600 font-bold flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span> Direct sur le site
+            </a>
+            <a href="#mediatheque" onclick="toggleMobileMenu()" class="block py-2 text-amber-600 font-semibold flex items-center gap-2">
+                <i data-lucide="film" class="w-4 h-4"></i> Médiathèque & Replays
+            </a>
+            <a href="#evenements" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 font-medium">Agenda</a>
+            <a href="#prieres" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 font-medium">Mur de Prières</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 font-medium">Contact & Horaires</a>
+            <button onclick="toggleMobileMenu(); openStudioModal()" class="w-full bg-slate-900 text-white py-2.5 rounded-xl font-semibold flex items-center justify-center gap-2 text-sm">
+                <i data-lucide="video" class="w-4 h-4 text-red-400"></i> Studio / Lancer un Live
+            </button>
+            <button onclick="toggleMobileMenu(); openDonateModal()" class="w-full mt-2 bg-church-gold text-white py-3 rounded-xl font-semibold flex items-center justify-center gap-2">
+                <i data-lucide="heart" class="w-4 h-4"></i> Faire un Don / Dîme
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Section d'accueil Hero -->
+        <section id="accueil" class="gradient-hero text-white py-24 lg:py-32 px-4 relative overflow-hidden">
+            <div class="max-w-5xl mx-auto text-center space-y-8 relative z-10">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/20 text-xs sm:text-sm font-medium tracking-wide uppercase">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i> Bienvenue dans notre communauté
+                </span>
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
+                    Une Église vivante,<br><span class="text-amber-400">ancrée dans la Foi et l'Amour</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-200 max-w-2xl mx-auto font-light leading-relaxed">
+                    Suivez nos cultes en direct nativement sur le site, découvrez les replays enregistrés ou rejoignez-nous chaque dimanche à Ouezzinville Nord.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                    <button onclick="scrollToLive()" class="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-semibold px-8 py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                        <i data-lucide="tv" class="w-5 h-5"></i> Suivre le Direct sur le Site
+                    </button>
+                    <a href="#mediatheque" class="w-full sm:w-auto bg-slate-900/80 hover:bg-slate-900 text-white border border-slate-700 font-semibold px-8 py-4 rounded-xl transition flex items-center justify-center gap-2">
+                        <i data-lucide="film" class="w-5 h-5 text-amber-400"></i> Voir la Médiathèque
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Direct / Live Natif sur le site -->
+        <section id="live" class="py-16 bg-slate-900 text-white border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-bold uppercase tracking-wider mb-2">
+                            <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> Lecteur Web Natif
+                        </div>
+                        <h2 class="text-3xl font-bold text-white">Culte en Direct sur le Site</h2>
+                    </div>
+                    <div class="flex items-center gap-3 mt-4 md:mt-0">
+                        <span id="live-status-badge" class="bg-slate-800 text-slate-400 text-xs px-3 py-1.5 rounded-lg border border-slate-700 font-semibold flex items-center gap-2">
+                            <span id="live-status-dot" class="w-2 h-2 rounded-full bg-slate-500"></span> <span id="live-status-text">Hors Ligne</span>
+                        </span>
+                        <button onclick="openStudioModal()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                            <i data-lucide="video" class="w-3.5 h-3.5"></i> Activer le Studio
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Lecteur Vidéo Principal -->
+                    <div class="lg:col-span-2 flex flex-col">
+                        <div class="bg-black rounded-2xl overflow-hidden shadow-2xl border border-slate-800 relative">
+                            <!-- Zone d'affichage vidéo native -->
+                            <div id="video-container" class="relative aspect-video w-full bg-slate-950 flex items-center justify-center overflow-hidden">
+                                <!-- Vidéo HTML5 pour la réception de la caméra physique -->
+                                <video id="site-live-player" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
+
+                                <!-- Canvas de rendu vidéo simulé dynamique -->
+                                <canvas id="stream-canvas" class="w-full h-full object-cover hidden"></canvas>
+
+                                <!-- Indicateur d'enregistrement REC -->
+                                <div id="recording-badge-player" class="absolute top-4 left-4 bg-red-600/90 text-white text-xs px-3 py-1.5 rounded-full font-bold uppercase tracking-wider hidden animate-pulse flex items-center gap-2 shadow-lg z-20">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                                    <span>REC EN COURS</span>
+                                    <span id="recording-timer-display" class="font-mono ml-1">00:00</span>
+                                </div>
+
+                                <!-- Visualiseur d'attente / Poster -->
+                                <div id="stream-placeholder" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80" alt="Direct Église" class="absolute inset-0 w-full h-full object-cover opacity-30">
+                                    <div class="relative z-10 flex flex-col items-center">
+                                        <div class="w-16 h-16 rounded-full bg-red-600/20 border border-red-500/50 flex items-center justify-center text-red-500 mb-4 animate-pulse">
+                                            <i data-lucide="radio" class="w-8 h-8"></i>
+                                        </div>
+                                        <h3 class="text-xl font-bold text-white mb-2">Transmission du Direct</h3>
+                                        <p class="text-slate-300 text-xs max-w-md mb-6">Le signal vidéo est prêt. Cliquez ci-dessous pour démarrer le lecteur du culte en direct.</p>
+                                        <button onclick="connectToSiteStream()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl shadow-xl transition flex items-center gap-2 text-sm">
+                                            <i data-lucide="play" class="w-4 h-4 fill-current"></i> Lancer le flux vidéo du site
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Barre d'information et commandes sous la vidéo -->
+                            <div class="p-5 bg-slate-900 border-t border-slate-800 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+                                <div>
+                                    <h3 class="text-lg font-bold text-white flex items-center gap-2" id="current-title">
+                                        <i data-lucide="radio" class="w-5 h-5 text-red-500"></i> Direct Intégré - CER Ouezzinville Nord
+                                    </h3>
+                                    <p class="text-slate-400 text-xs mt-1 flex items-center gap-3">
+                                        <span><i data-lucide="user" class="inline w-3.5 h-3.5 mr-1 text-amber-400"></i> Pasteur TCHONDA</span>
+                                        <span><i data-lucide="map-pin" class="inline w-3.5 h-3.5 mr-1 text-slate-400"></i> Temple Philadelphie</span>
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <!-- Bouton Activer/Couper le son -->
+                                    <button onclick="toggleAudioPlayer()" id="audio-toggle-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700 transition flex items-center gap-1.5">
+                                        <i data-lucide="volume-2" class="w-3.5 h-3.5 text-amber-400"></i> Activer le Son
+                                    </button>
+
+                                    <!-- Bouton Enregistrer le Direct -->
+                                    <button onclick="toggleRecording()" id="record-btn-player" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700 transition flex items-center gap-1.5">
+                                        <i data-lucide="circle-dot" class="w-3.5 h-3.5 text-red-500"></i> Enregistrer
+                                    </button>
+
+                                    <!-- Bouton Stopper le Direct -->
+                                    <button onclick="stopSiteStream()" id="stop-live-btn-player" class="bg-red-950/80 hover:bg-red-900 text-red-200 text-xs font-semibold px-3 py-2 rounded-xl border border-red-800/80 transition flex items-center gap-1.5 hidden">
+                                        <i data-lucide="square" class="w-3.5 h-3.5 fill-current text-red-400"></i> Stopper le Direct
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tchat du direct & Commandes -->
+                    <div class="flex flex-col space-y-4 h-full">
+                        <!-- Module de Tchat en Direct -->
+                        <div class="bg-slate-800/90 rounded-2xl border border-slate-700 flex flex-col h-[380px] overflow-hidden shadow-lg">
+                            <div class="p-3.5 bg-slate-900/90 border-b border-slate-700 flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+                                    <i data-lucide="message-square" class="w-4 h-4 text-amber-400"></i> Tchat du Culte en Direct
+                                </span>
+                                <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full font-semibold border border-emerald-500/30">En ligne</span>
+                            </div>
+
+                            <!-- Messages du Tchat -->
+                            <div id="chat-messages" class="p-3 space-y-3 overflow-y-auto flex-grow text-xs chat-scroll">
+                                <div class="bg-slate-900/50 p-2.5 rounded-xl border border-slate-700/50">
+                                    <span class="font-bold text-amber-400">Modérateur Église :</span>
+                                    <p class="text-slate-300 mt-0.5">Bienvenue sur la plateforme de diffusion du Temple Philadelphie !</p>
+                                </div>
+                                <div class="bg-slate-900/50 p-2.5 rounded-xl border border-slate-700/50">
+                                    <span class="font-bold text-slate-300">Sœur Clarisse :</span>
+                                    <p class="text-slate-300 mt-0.5">Que la paix du Seigneur soit avec nous tous ! 🙏</p>
+                                </div>
+                            </div>
+
+                            <!-- Saisie du message -->
+                            <form onsubmit="sendChatMessage(event)" class="p-2 bg-slate-900 border-t border-slate-700 flex gap-2">
+                                <input type="text" id="chat-input" placeholder="Partagez un message ou 'Amen'..." required class="flex-grow bg-slate-800 text-white text-xs px-3 py-2 rounded-xl border border-slate-700 focus:outline-none focus:border-amber-400">
+                                <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-xl transition text-xs flex items-center justify-center">
+                                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Médiathèque / Replays & Galerie Photos -->
+        <section id="mediatheque" class="py-20 bg-slate-900 text-white border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+                    <div>
+                        <span class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Archives & Souvenirs</span>
+                        <h2 class="text-3xl font-bold text-white mt-1">Médiathèque du Temple</h2>
+                        <p class="text-slate-400 text-sm mt-1">Consultez les cultes enregistrés en direct et la galerie de photos de nos réunions.</p>
+                    </div>
+
+                    <!-- Tabs de Navigation de la Médiathèque -->
+                    <div class="flex items-center gap-2 mt-6 md:mt-0 bg-slate-800/80 p-1.5 rounded-2xl border border-slate-700">
+                        <button onclick="switchMediaTab('replays')" id="tab-btn-replays" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow">
+                            <i data-lucide="video" class="w-4 h-4"></i> Replays des Cultes (<span id="replays-count">2</span>)
+                        </button>
+                        <button onclick="switchMediaTab('photos')" id="tab-btn-photos" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-2">
+                            <i data-lucide="image" class="w-4 h-4"></i> Galerie Photos
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CONTENU ONGLET 1: REPLAYS & ENREGISTREMENTS -->
+                <div id="media-tab-replays" class="space-y-6">
+                    <!-- Notification des enregistrements de la session actuelle -->
+                    <div id="session-recording-alert" class="hidden bg-emerald-950/60 border border-emerald-500/40 p-4 rounded-2xl flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
+                                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-emerald-300">Nouveau Live Enregistré !</h4>
+                                <p class="text-xs text-slate-300">Votre direct s'est sauvegardé automatiquement ci-dessous. Vous pouvez le relire à tout moment.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grille des Replays -->
+                    <div id="replays-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Exemple Replay 1 (Culte précédent) -->
+                        <div class="bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 shadow-lg group hover:border-amber-500/50 transition relative">
+                            <button onclick="deleteReplay(this)" title="Supprimer ce replay" class="absolute top-3 right-3 z-20 bg-red-600/80 hover:bg-red-600 text-white p-2 rounded-xl transition shadow-lg backdrop-blur">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                            <div class="relative aspect-video bg-black overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=800&q=80" alt="Culte d'Adoration" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                                <span class="absolute top-3 left-3 bg-amber-500/90 text-slate-950 font-bold text-[10px] uppercase px-2.5 py-1 rounded-md">
+                                    Replay Archive
+                                </span>
+                                <span class="absolute bottom-3 right-3 bg-black/80 text-white font-mono text-xs px-2 py-0.5 rounded">
+                                    01:45:20
+                                </span>
+                                <button onclick="playSampleVideo(this, 'Culte de Louange & Dédicace', 'https://www.w3schools.com/html/mov_bbb.mp4')" class="absolute inset-0 m-auto w-12 h-12 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center shadow-2xl hover:scale-110 transition">
+                                    <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                                    <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-400"></i> Dimanche Dernier</span>
+                                    <span class="flex items-center gap-1"><i data-lucide="user" class="w-3.5 h-3.5 text-slate-400"></i> Pasteur TCHONDA</span>
+                                </div>
+                                <h3 class="font-bold text-white text-base mb-2 group-hover:text-amber-400 transition">Grand Culte de Louange & Dédicace</h3>
+                                <p class="text-slate-400 text-xs line-clamp-2">Célébration dominicale complète avec la chorale Philadelphie et prédication sur la Foi Victorieuse.</p>
+                            </div>
+                        </div>
+
+                        <!-- Exemple Replay 2 (Étude biblique) -->
+                        <div class="bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 shadow-lg group hover:border-amber-500/50 transition relative">
+                            <button onclick="deleteReplay(this)" title="Supprimer ce replay" class="absolute top-3 right-3 z-20 bg-red-600/80 hover:bg-red-600 text-white p-2 rounded-xl transition shadow-lg backdrop-blur">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                            <div class="relative aspect-video bg-black overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=800&q=80" alt="Étude biblique" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                                <span class="absolute top-3 left-3 bg-amber-500/90 text-slate-950 font-bold text-[10px] uppercase px-2.5 py-1 rounded-md">
+                                    Replay Archive
+                                </span>
+                                <span class="absolute bottom-3 right-3 bg-black/80 text-white font-mono text-xs px-2 py-0.5 rounded">
+                                    58:12
+                                </span>
+                                <button onclick="playSampleVideo(this, 'Étude Biblique : Les Épîtres de Paul', 'https://www.w3schools.com/html/mov_bbb.mp4')" class="absolute inset-0 m-auto w-12 h-12 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center shadow-2xl hover:scale-110 transition">
+                                    <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                                    <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-400"></i> Mercredi Dernier</span>
+                                    <span class="flex items-center gap-1"><i data-lucide="user" class="w-3.5 h-3.5 text-slate-400"></i> Comité d'Enseignement</span>
+                                </div>
+                                <h3 class="font-bold text-white text-base mb-2 group-hover:text-amber-400 transition">Étude Biblique : Les Épîtres de Paul</h3>
+                                <p class="text-slate-400 text-xs line-clamp-2">Explication détaillée du chapitre 8 de l'Épître aux Romains et temps de prière communautaire.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTENU ONGLET 2: GALERIE PHOTOS -->
+                <div id="media-tab-photos" class="hidden space-y-6">
+                    <!-- Filtres Galerie & Bouton Ajouter -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-800/50 p-4 rounded-2xl border border-slate-700">
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <button onclick="filterPhotos('all')" class="photo-filter-btn px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold transition">Toutes</button>
+                            <button onclick="filterPhotos('cultes')" class="photo-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-medium transition">Cultes</button>
+                            <button onclick="filterPhotos('jeunesse')" class="photo-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-medium transition">Jeunesse</button>
+                            <button onclick="filterPhotos('chorale')" class="photo-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-medium transition">Chorale</button>
+                            <button onclick="filterPhotos('social')" class="photo-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-medium transition">Action Sociale</button>
+                        </div>
+                        <button onclick="openAddPhotoModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i> Ajouter des Photos
+                        </button>
+                    </div>
+
+                    <!-- Grille de Photos -->
+                    <div id="photos-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <!-- Photo 1 -->
+                        <div class="photo-item cultes relative aspect-square bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80', 'Moment de Louange intense au Temple')">
+                            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" alt="Moment de Louange" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <button onclick="deletePhoto(event, this)" title="Supprimer cette photo" class="absolute top-2 right-2 z-20 bg-red-600/90 hover:bg-red-600 text-white p-1.5 rounded-lg transition shadow-md opacity-90 hover:opacity-100">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition p-3 flex flex-col justify-end">
+                                <span class="text-xs font-bold text-white">Moment de Louange</span>
+                                <span class="text-[10px] text-amber-400">Culte Dominical</span>
+                            </div>
+                        </div>
+
+                        <!-- Photo 2 -->
+                        <div class="photo-item jeunesse relative aspect-square bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80', 'Rassemblement des Jeunes de Ouezzinville')">
+                            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="Rassemblement Jeunesse" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <button onclick="deletePhoto(event, this)" title="Supprimer cette photo" class="absolute top-2 right-2 z-20 bg-red-600/90 hover:bg-red-600 text-white p-1.5 rounded-lg transition shadow-md opacity-90 hover:opacity-100">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition p-3 flex flex-col justify-end">
+                                <span class="text-xs font-bold text-white">Réunion Impact Jeunesse</span>
+                                <span class="text-[10px] text-amber-400">Vendredi Soir</span>
+                            </div>
+                        </div>
+
+                        <!-- Photo 3 -->
+                        <div class="photo-item chorale relative aspect-square bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=1200&q=80', 'Prestation de la Chorale Philadelphie')">
+                            <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=600&q=80" alt="Chorale Philadelphie" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <button onclick="deletePhoto(event, this)" title="Supprimer cette photo" class="absolute top-2 right-2 z-20 bg-red-600/90 hover:bg-red-600 text-white p-1.5 rounded-lg transition shadow-md opacity-90 hover:opacity-100">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition p-3 flex flex-col justify-end">
+                                <span class="text-xs font-bold text-white">Chorale Philadelphie</span>
+                                <span class="text-[10px] text-amber-400">Concert de Grâce</span>
+                            </div>
+                        </div>
+
+                        <!-- Photo 4 -->
+                        <div class="photo-item social relative aspect-square bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80', 'Distribution de vivres et Entraide Sociale')">
+                            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=600&q=80" alt="Entraide Sociale" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <button onclick="deletePhoto(event, this)" title="Supprimer cette photo" class="absolute top-2 right-2 z-20 bg-red-600/90 hover:bg-red-600 text-white p-1.5 rounded-lg transition shadow-md opacity-90 hover:opacity-100">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition p-3 flex flex-col justify-end">
+                                <span class="text-xs font-bold text-white">Action Sociale</span>
+                                <span class="text-[10px] text-amber-400">Entraide & Amour</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Agenda -->
+        <section id="evenements" class="py-20 bg-slate-50 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-church-600 font-semibold text-sm uppercase tracking-wider">Programme Hebdomadaire</span>
+                    <h2 class="text-3xl font-bold text-slate-900 mt-1">Agenda de la Communauté</h2>
+                    <p class="text-slate-600 mt-2">Participez à nos réunions régulières en présentiel ou directement en ligne.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Carte 1 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-church-600 flex items-center justify-center font-bold mb-4">
+                            <i data-lucide="sun" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-semibold uppercase text-church-gold tracking-wider">Tous les Dimanches</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">Grand Culte de Célébration</h3>
+                        <p class="text-slate-600 text-sm mb-4">Un temps fort d'adoration, de louange et d'enseignement pour toute la famille.</p>
+                        <div class="text-xs text-slate-500 space-y-1 font-medium border-t border-slate-100 pt-3">
+                            <p class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-slate-400"></i> 08h00 - 10h00</p>
+                            <p class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-slate-400"></i> Sanctuaire Principal & En Direct</p>
+                        </div>
+                    </div>
+
+                    <!-- Carte 2 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold mb-4">
+                            <i data-lucide="book-open" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-semibold uppercase text-amber-600 tracking-wider">Mercredi Soir</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">Étude Biblique & Prières</h3>
+                        <p class="text-slate-600 text-sm mb-4">Approfondissez les Écritures et priez ensemble en petit groupe interactif.</p>
+                        <div class="text-xs text-slate-500 space-y-1 font-medium border-t border-slate-100 pt-3">
+                            <p class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-slate-400"></i> 18h30 - 20h00</p>
+                            <p class="flex items-center gap-1.5"><i data-lucide="video" class="w-4 h-4 text-slate-400"></i> Présentiel & En Ligne</p>
+                        </div>
+                    </div>
+
+                    <!-- Carte 3 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold mb-4">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-semibold uppercase text-emerald-600 tracking-wider">Vendredi Soir</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">Jeunesse & Impact</h3>
+                        <p class="text-slate-600 text-sm mb-4">Rencontre dynamique dédiée aux jeunes et étudiants pour échanger et fraterniser.</p>
+                        <div class="text-xs text-slate-500 space-y-1 font-medium border-t border-slate-100 pt-3">
+                            <p class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-slate-400"></i> 18h30 - 20h30</p>
+                            <p class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-slate-400"></i> Salle Annexe</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Mur de Prières -->
+        <section id="prieres" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <!-- Formulaire -->
+                    <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200 shadow-sm">
+                        <span class="text-church-600 font-semibold text-sm uppercase tracking-wider">Soutien & Intercession</span>
+                        <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-3">Déposer un Sujet de Prière</h2>
+                        <p class="text-slate-600 text-sm mb-6">Notre équipe pastorale et nos groupes d'intercession prient pour vous. Vos demandes confidentielles sont transmises directement par WhatsApp au Pasteur.</p>
+
+                        <form id="prayer-form" onsubmit="handlePrayerSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Votre Prénom / Nom</label>
+                                <input type="text" id="prayer-name" placeholder="Ex: Frère Jean (ou Anonyme)" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-church-500 focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Votre Demande de Prière</label>
+                                <textarea id="prayer-text" rows="4" placeholder="Partagez votre sujet de prière..." required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-church-500 focus:outline-none text-sm"></textarea>
+                            </div>
+                            <div class="flex items-center gap-2.5 bg-amber-50 p-3 rounded-xl border border-amber-200">
+                                <input type="checkbox" id="prayer-private" class="rounded border-slate-300 text-church-600 focus:ring-church-500 w-4 h-4 cursor-pointer">
+                                <label for="prayer-private" class="text-xs text-amber-900 font-medium cursor-pointer">
+                                    <strong>Prière Confidentielle :</strong> Envoyer directement par WhatsApp au Pasteur (+226 76 75 30 35)
+                                </label>
+                            </div>
+                            <button type="submit" class="w-full bg-church-500 hover:bg-church-600 text-white font-semibold py-3.5 rounded-xl transition flex items-center justify-center gap-2 text-sm shadow">
+                                <i data-lucide="send" class="w-4 h-4"></i> Envoyer la demande
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Flux des sujets de prières -->
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                            <i data-lucide="heart-handshake" class="w-6 h-6 text-church-gold"></i> Sujets d'Intercession Publiques
+                        </h3>
+
+                        <div id="prayer-list" class="space-y-4">
+                            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="font-bold text-slate-800 text-sm">Sœur Marie</span>
+                                    <span class="text-xs text-slate-400">Il y a 2 heures</span>
+                                </div>
+                                <p class="text-slate-600 text-sm mb-3">Priez pour la santé et la restauration de ma famille.</p>
+                                <button onclick="prayCount(this)" class="text-xs font-semibold text-church-600 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                                    <i data-lucide="heart" class="w-3.5 h-3.5"></i> J'ai prié pour ceci (<span class="count">14</span>)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Carte -->
+        <section id="contact" class="py-20 bg-slate-900 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                    <div>
+                        <span class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Nous Réunir</span>
+                        <h2 class="text-3xl font-bold mt-1 mb-4">Infos & Localisation</h2>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Que vous soyez de passage ou à la recherche d'une église locale, nos portes vous sont grandement ouvertes.
+                        </p>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p class="flex items-start gap-3">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+                                <span>Ouezzinville Nord à 100 mètres du CEMA de Dafra, Bobo-Dioulasso</span>
+                            </p>
+                            <p class="flex items-center gap-3">
+                                <i data-lucide="phone" class="w-5 h-5 text-amber-400 flex-shrink-0"></i>
+                                <span>+226 76 75 30 35</span>
+                            </p>
+                            <p class="flex items-center gap-3">
+                                <i data-lucide="mail" class="w-5 h-5 text-amber-400 flex-shrink-0"></i>
+                                <span>cerouezzinvillenord@gmail.com</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 bg-slate-800 rounded-2xl p-2 border border-slate-700 min-h-[300px]">
+                        <iframe class="w-full h-full min-h-[300px] rounded-xl border-0" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15632.748118042578!2d-4.321!3d11.178!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTE8MTAnNDAuOCJOIDTCsDE5JzE1LjYiVw!5e0!3m2!1sfr!2sbf!4v1700000000000!5m2!1sfr!2sbf" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Studio de Diffusion Directe -->
+    <div id="studio-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-800 text-white relative">
+            <button onclick="closeStudioModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-red-600/20 text-red-500 border border-red-500/30 flex items-center justify-center">
+                    <i data-lucide="video" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-white">Studio de Diffusion Web</h3>
+                    <p class="text-xs text-slate-400">Générez le direct du culte directement depuis votre caméra ou webcam</p>
+                </div>
+            </div>
+
+            <!-- Prévisualisation de la caméra -->
+            <div class="relative aspect-video bg-black rounded-2xl overflow-hidden border border-slate-800 mb-6 flex items-center justify-center">
+                <video id="studio-preview" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
+                <div id="studio-placeholder" class="text-center p-6">
+                    <i data-lucide="camera-off" class="w-12 h-12 text-slate-600 mx-auto mb-2"></i>
+                    <p class="text-sm text-slate-400">La caméra du studio est actuellement éteinte</p>
+                </div>
+                <!-- Badge d'état visuel clair pour la caméra -->
+                <div id="camera-active-badge" class="absolute top-4 right-4 bg-emerald-600/90 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider hidden flex items-center gap-2 shadow-md z-20">
+                    <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> Caméra ON
+                </div>
+                <div id="recording-indicator" class="absolute top-4 left-4 bg-red-600 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider hidden animate-pulse flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-white"></span> En direct sur le site
+                </div>
+            </div>
+
+            <!-- Commandes du studio -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-800">
+                <div class="flex items-center gap-2">
+                    <button id="cam-btn" onclick="toggleCamera()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border border-slate-700 transition">
+                        <i data-lucide="camera" class="w-4 h-4"></i> Activer Caméra
+                    </button>
+                    <button id="mic-btn" onclick="toggleMic()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border border-slate-700 transition">
+                        <i data-lucide="mic" class="w-4 h-4"></i> Activer Micro
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleRecording()" id="studio-record-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 border border-slate-700 transition">
+                        <i data-lucide="circle-dot" class="w-4 h-4 text-red-500"></i> Enregistrer
+                    </button>
+
+                    <button onclick="startStudioLive()" id="start-broadcasting-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow-lg transition flex items-center gap-2">
+                        <i data-lucide="radio" class="w-4 h-4"></i> Démarrer la Diffusion
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Lecteur Vidéo Replay -->
+    <div id="video-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 rounded-3xl max-w-3xl w-full p-6 shadow-2xl border border-slate-800 text-white relative">
+            <button onclick="closeVideoModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <h3 id="video-modal-title" class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <i data-lucide="play-circle" class="w-5 h-5 text-amber-400"></i> Replay Vidéo
+            </h3>
+            <div class="aspect-video bg-black rounded-2xl overflow-hidden border border-slate-800">
+                <video id="modal-video-player" controls class="w-full h-full object-cover"></video>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Lightbox Photo -->
+    <div id="lightbox-modal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-50 hidden flex flex-col items-center justify-center p-4">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-slate-300 hover:text-white p-2 bg-slate-800/80 rounded-full">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div class="max-w-4xl max-h-[80vh] overflow-hidden rounded-2xl border border-slate-800 shadow-2xl mb-4">
+            <img id="lightbox-img" src="" alt="Photo Église" class="max-w-full max-h-[75vh] object-contain">
+        </div>
+        <p id="lightbox-caption" class="text-white text-sm font-semibold text-center"></p>
+    </div>
+
+    <!-- Modal Ajouter une Photo -->
+    <div id="add-photo-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-slate-100">
+            <button onclick="closeAddPhotoModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-2">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="image-plus" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">Ajouter une Photo</h3>
+                <p class="text-xs text-slate-500 mt-1">Enrichissez la galerie avec les photos de vos réunions.</p>
+            </div>
+            <form onsubmit="handlePhotoUpload(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Titre ou Description</label>
+                    <input type="text" id="photo-title-input" placeholder="Ex: Culte Spécial d'Action de Grâce" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Catégorie</label>
+                    <select id="photo-category-input" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                        <option value="cultes">Cultes</option>
+                        <option value="jeunesse">Jeunesse</option>
+                        <option value="chorale">Chorale</option>
+                        <option value="social">Action Sociale</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Sélectionner une Image</label>
+                    <input type="file" id="photo-file-input" accept="image/*" required class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100">
+                </div>
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3.5 rounded-xl transition text-sm">
+                    Publier dans la Galerie
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Dons / Offrandes -->
+    <div id="donate-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100">
+            <button onclick="closeDonateModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-2">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="heart" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">Soutenir l'Œuvre de Dieu</h3>
+                <p class="text-xs text-slate-500 mt-1">Vos dons permettent le développement du ministère et l'action sociale.</p>
+            </div>
+
+            <form onsubmit="processDonation(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Type de Contribution</label>
+                    <select id="donation-type" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-church-500 text-sm">
+                        <option value="dime">Dîme</option>
+                        <option value="offrande">Offrande Régulière</option>
+                        <option value="construction">Projet de Construction</option>
+                        <option value="social">Action Sociale / Entraide</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Montant (FCFA)</label>
+                    <div class="grid grid-cols-4 gap-2 mb-2">
+                        <button type="button" onclick="setAmount(2000)" class="py-2 border border-slate-200 rounded-lg text-xs font-semibold hover:border-church-500 hover:text-church-600">2 000</button>
+                        <button type="button" onclick="setAmount(5000)" class="py-2 border border-slate-200 rounded-lg text-xs font-semibold hover:border-church-500 hover:text-church-600">5 000</button>
+                        <button type="button" onclick="setAmount(10000)" class="py-2 border border-slate-200 rounded-lg text-xs font-semibold hover:border-church-500 hover:text-church-600">10 000</button>
+                        <button type="button" onclick="setAmount(25000)" class="py-2 border border-slate-200 rounded-lg text-xs font-semibold hover:border-church-500 hover:text-church-600">25 000</button>
+                    </div>
+                    <input type="number" id="donation-amount" placeholder="Ou saisissez le montant en FCFA" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-church-500 text-sm">
+                </div>
+
+                <button type="submit" class="w-full bg-church-gold hover:bg-church-goldhover text-white font-bold py-3.5 rounded-xl transition shadow-md text-sm">
+                    Procéder au Paiement Sécurisé
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pied de page -->
+    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800 text-xs text-center">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>© 2026 CER Ouezzinville Nord - Temple Philadelphie. Tous droits réservés.</p>
+            <div class="flex gap-4 text-base">
+                <a href="#" aria-label="Facebook" class="hover:text-white transition"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" aria-label="YouTube" class="hover:text-white transition"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" aria-label="WhatsApp" class="hover:text-white transition"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de l'application -->
+    <script>
+        let deferredPrompt = null;
+
+        function setupPWA() {
+            // Manifest dynamique injecté via Blob
+            const manifestData = {
+                name: "Temple Philadelphie - CER Ouezzinville Nord",
+                short_name: "Philadelphie",
+                start_url: "./",
+                display: "standalone",
+                background_color: "#0f172a",
+                theme_color: "#1e3a8a",
+                icons: [
+                    {
+                        src: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=192&h=192&fit=crop",
+                        sizes: "192x192",
+                        type: "image/png"
+                    },
+                    {
+                        src: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=512&h=512&fit=crop",
+                        sizes: "512x512",
+                        type: "image/png"
+                    }
+                ]
+            };
+
+            const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+            const manifestURL = URL.createObjectURL(manifestBlob);
+            const manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            manifestLink.href = manifestURL;
+            document.head.appendChild(manifestLink);
+
+            // Enregistrement du Service Worker via Inline Blob pour le support hors-ligne
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    const CACHE_NAME = 'philadelphie-v1';
+                    self.addEventListener('install', event => {
+                        self.skipWaiting();
+                    });
+                    self.addEventListener('activate', event => {
+                        event.waitUntil(clients.claim());
+                    });
+                    self.addEventListener('fetch', event => {
+                        event.respondWith(
+                            fetch(event.request).catch(() => caches.match(event.request))
+                        );
+                    });
+                `;
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                const swURL = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swURL).then(() => {
+                    console.log('Service Worker PWA enregistré avec succès');
+                }).catch(err => console.warn('PWA SW notice:', err));
+            }
+
+            // Capturer l'événement d'installation PWA
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                
+                const btnDesktop = document.getElementById('pwa-install-btn-desktop');
+                const btnMobile = document.getElementById('pwa-install-btn-mobile');
+                
+                if (btnDesktop) btnDesktop.classList.remove('hidden');
+                if (btnMobile) btnMobile.classList.remove('hidden');
+            });
+        }
+
+        async function installPWA() {
+            if (!deferredPrompt) {
+                // Astuce pour iOS Safari
+                showNotification("Sur iOS/Safari: Appuyez sur le bouton de partage puis 'Sur l'écran d'accueil'.", "info");
+                return;
+            }
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                showNotification("Merci d'avoir installé l'application Temple Philadelphie !", "success");
+            }
+            deferredPrompt = null;
+            
+            const btnDesktop = document.getElementById('pwa-install-btn-desktop');
+            const btnMobile = document.getElementById('pwa-install-btn-mobile');
+            if (btnDesktop) btnDesktop.classList.add('hidden');
+            if (btnMobile) btnMobile.classList.add('hidden');
+        }
+
+        let localStream = null;
+        let isBroadcasting = false;
+        let isSimulatedCanvasActive = false;
+        let animFrameId = null;
+        let audioContext = null;
+
+        // Variables pour l'enregistrement vidéo
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let isRecording = false;
+        let recordingTimer = null;
+        let recordingSeconds = 0;
+        let savedReplaysCount = 2; // Initialisé avec les 2 démos
+
+        // Initialisation sécurisée des icônes Lucide
+        function safeInitIcons() {
+            try {
+                if (window.lucide && typeof lucide.createIcons === 'function') {
+                    lucide.createIcons();
+                }
+            } catch (err) {
+                console.warn("Certaines icônes Lucide n'ont pas pu être générées :", err);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setupPWA();
+            safeInitIcons();
+        });
+
+        function deletePhoto(event, element) {
+            if (event) event.stopPropagation(); // Empêcher l'ouverture de la lightbox
+            const card = element.closest('.photo-item');
+            if (card) {
+                card.classList.add('scale-90', 'opacity-0', 'transition-all', 'duration-300');
+                setTimeout(() => {
+                    card.remove();
+                    showNotification("La photo a été supprimée de la galerie.", "info");
+                }, 300);
+            }
+        }
+
+        function deleteReplay(element) {
+            const card = element.closest('.bg-slate-800');
+            if (card) {
+                card.classList.add('scale-95', 'opacity-0', 'transition-all', 'duration-300');
+                setTimeout(() => {
+                    card.remove();
+                    savedReplaysCount = Math.max(0, savedReplaysCount - 1);
+                    document.getElementById('replays-count').textContent = savedReplaysCount;
+                    showNotification("Le replay a été supprimé de la médiathèque.", "info");
+                }, 300);
+            }
+        }
+
+        // Notifications Toast
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-emerald-600' : type === 'warning' ? 'bg-amber-600' : 'bg-slate-800';
+            toast.className = `${bgColor} text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium transform transition-all duration-300 translate-y-5 opacity-0 pointer-events-auto`;
+            
+            const iconName = type === 'success' ? 'check-circle' : type === 'warning' ? 'alert-triangle' : 'info';
+            toast.innerHTML = `<i data-lucide="${iconName}" class="w-5 h-5 flex-shrink-0"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            safeInitIcons();
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-5', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Navigation mobile
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function scrollToLive() {
+            document.getElementById('live').scrollIntoView({ behavior: 'smooth' });
+            connectToSiteStream();
+        }
+
+        // Modales du Studio
+        function openStudioModal() {
+            document.getElementById('studio-modal').classList.remove('hidden');
+        }
+
+        function closeStudioModal() {
+            document.getElementById('studio-modal').classList.add('hidden');
+        }
+
+        // Rendu interactif visuel du culte en direct sur Canvas
+        function startCanvasStream() {
+            if (animFrameId) {
+                cancelAnimationFrame(animFrameId);
+                animFrameId = null;
+            }
+
+            const canvas = document.getElementById('stream-canvas');
+            canvas.classList.remove('hidden');
+            canvas.width = 1280;
+            canvas.height = 720;
+            const ctx = canvas.getContext('2d');
+            
+            let angle = 0;
+            isSimulatedCanvasActive = true;
+
+            function renderFrame() {
+                if (!isSimulatedCanvasActive) return;
+
+                angle += 0.03;
+                
+                // Fond animé dégradé
+                const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                grad.addColorStop(0, '#1e3a8a');
+                grad.addColorStop(0.5, '#0f172a');
+                grad.addColorStop(1, '#020617');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Effet d'ondes d'adoration
+                for(let i = 1; i <= 3; i++) {
+                    ctx.strokeStyle = `rgba(217, 119, 6, ${0.15 / i})`;
+                    ctx.lineWidth = 6;
+                    ctx.beginPath();
+                    ctx.arc(canvas.width / 2, canvas.height / 2, (150 * i) + Math.sin(angle * i) * 25, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                // Croix d'église stylisée au centre
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+                ctx.fillRect(canvas.width / 2 - 15, canvas.height / 2 - 140, 30, 160);
+                ctx.fillRect(canvas.width / 2 - 60, canvas.height / 2 - 100, 120, 30);
+
+                // Texte dynamique
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 48px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('TEMPLE PHILADELPHIE', canvas.width / 2, canvas.height / 2 + 70);
+                
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 28px sans-serif';
+                ctx.fillText('CER Ouezzinville Nord - Bobo-Dioulasso', canvas.width / 2, canvas.height / 2 + 115);
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '22px sans-serif';
+                ctx.fillText('CULTE EN DIRECT SUR LE SITE EN CE MOMENT', canvas.width / 2, canvas.height / 2 + 160);
+
+                // Équalisateur audio visuel animé
+                const bars = 24;
+                const barWidth = 8;
+                const gap = 6;
+                const startX = (canvas.width - (bars * (barWidth + gap))) / 2;
+                const startY = canvas.height / 2 + 220;
+
+                for (let i = 0; i < bars; i++) {
+                    const barHeight = 15 + Math.abs(Math.sin(angle * 2 + i * 0.4)) * 45;
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.fillRect(startX + i * (barWidth + gap), startY - barHeight / 2, barWidth, barHeight);
+                }
+
+                animFrameId = requestAnimationFrame(renderFrame);
+            }
+            renderFrame();
+        }
+
+        // Studio : Activer la caméra locale
+        async function toggleCamera() {
+            const preview = document.getElementById('studio-preview');
+            const placeholder = document.getElementById('studio-placeholder');
+            const camBtn = document.getElementById('cam-btn');
+            const camBadge = document.getElementById('camera-active-badge');
+
+            if (localStream) {
+                localStream.getTracks().forEach(track => track.stop());
+                localStream = null;
+                preview.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                
+                if (camBadge) camBadge.classList.add('hidden');
+                if (camBtn) {
+                    camBtn.className = "bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border border-slate-700 transition";
+                    camBtn.innerHTML = `<i data-lucide="camera" class="w-4 h-4"></i> Activer Caméra`;
+                }
+
+                showNotification("Caméra désactivée.", "info");
+            } else {
+                try {
+                    localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                    preview.srcObject = localStream;
+                    preview.classList.remove('hidden');
+                    placeholder.classList.add('hidden');
+
+                    if (camBadge) camBadge.classList.remove('hidden');
+                    if (camBtn) {
+                        camBtn.className = "bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border border-emerald-500 shadow-md transition";
+                        camBtn.innerHTML = `<i data-lucide="video" class="w-4 h-4 text-emerald-200 animate-pulse"></i> Caméra Active (Désactiver)`;
+                    }
+
+                    const micBtn = document.getElementById('mic-btn');
+                    if (micBtn) {
+                        micBtn.className = "bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border border-emerald-500 shadow-md transition";
+                        micBtn.innerHTML = `<i data-lucide="mic" class="w-4 h-4 text-emerald-200"></i> Micro Actif`;
+                    }
+
+                    showNotification("Caméra et micro du studio activés avec succès !", "success");
+                } catch (err) {
+                    showNotification("Impossible d'accéder à la caméra physique. Passage en mode simulation.", "warning");
+                }
+            }
+            safeInitIcons();
+        }
+
+        function toggleMic() {
+            const micBtn = document.getElementById('mic-btn');
+            if (localStream) {
+                const audioTrack = localStream.getAudioTracks()[0];
+                if (audioTrack) {
+                    audioTrack.enabled = !audioTrack.enabled;
+                    if (audioTrack.enabled) {
+                        micBtn.className = "bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border border-emerald-500 shadow-md transition";
+                        micBtn.innerHTML = `<i data-lucide="mic" class="w-4 h-4 text-emerald-200"></i> Micro Actif`;
+                        showNotification("Micro réactivé", "info");
+                    } else {
+                        micBtn.className = "bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border border-amber-500 transition";
+                        micBtn.innerHTML = `<i data-lucide="mic-off" class="w-4 h-4 text-amber-200"></i> Micro Coupé`;
+                        showNotification("Micro coupé", "info");
+                    }
+                }
+            } else {
+                showNotification("Veuillez d'abord activer la caméra/micro du studio.", "warning");
+            }
+            safeInitIcons();
+        }
+
+        // Lancement de la diffusion depuis le Studio
+        function startStudioLive() {
+            const btn = document.getElementById('start-broadcasting-btn');
+            const indicator = document.getElementById('recording-indicator');
+
+            if (!isBroadcasting) {
+                isBroadcasting = true;
+                indicator.classList.remove('hidden');
+                btn.className = "bg-slate-700 hover:bg-slate-800 text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow-lg transition flex items-center gap-2";
+                btn.innerHTML = `<i data-lucide="square" class="w-4 h-4"></i> Arrêter le Live`;
+
+                updateLiveBadge(true);
+                closeStudioModal();
+                connectToSiteStream();
+                showNotification("LA DIFFUSION DU CULTE EST ACTIVÉE !", "success");
+            } else {
+                stopSiteStream();
+            }
+            safeInitIcons();
+        }
+
+        function updateLiveBadge(active) {
+            const dot = document.getElementById('live-status-dot');
+            const text = document.getElementById('live-status-text');
+            const badge = document.getElementById('live-status-badge');
+            const stopBtnPlayer = document.getElementById('stop-live-btn-player');
+
+            if (active) {
+                badge.className = "bg-red-600/20 text-red-400 text-xs px-3 py-1.5 rounded-lg border border-red-500/30 font-semibold flex items-center gap-2";
+                dot.className = "w-2 h-2 rounded-full bg-red-500 animate-ping";
+                text.textContent = "EN DIRECT SUR LE SITE";
+                stopBtnPlayer.classList.remove('hidden');
+            } else {
+                badge.className = "bg-slate-800 text-slate-400 text-xs px-3 py-1.5 rounded-lg border border-slate-700 font-semibold flex items-center gap-2";
+                dot.className = "w-2 h-2 rounded-full bg-slate-500";
+                text.textContent = "Hors Ligne";
+                stopBtnPlayer.classList.add('hidden');
+            }
+        }
+
+        // Activer l'affichage du direct pour tous les visiteurs
+        function connectToSiteStream() {
+            const player = document.getElementById('site-live-player');
+            const placeholder = document.getElementById('stream-placeholder');
+            const canvas = document.getElementById('stream-canvas');
+
+            placeholder.classList.add('hidden');
+
+            if (localStream) {
+                isSimulatedCanvasActive = false;
+                if (animFrameId) cancelAnimationFrame(animFrameId);
+                canvas.classList.add('hidden');
+                player.classList.remove('hidden');
+                player.srcObject = localStream;
+                player.play().catch(e => console.log(e));
+            } else {
+                player.classList.add('hidden');
+                startCanvasStream();
+            }
+
+            isBroadcasting = true;
+            updateLiveBadge(true);
+            showNotification("Direct connecté au lecteur principal du site !", "success");
+        }
+
+        // Stopper le Direct sur le site
+        function stopSiteStream() {
+            if (isRecording) {
+                stopRecording();
+            }
+
+            isSimulatedCanvasActive = false;
+            if (animFrameId) {
+                cancelAnimationFrame(animFrameId);
+                animFrameId = null;
+            }
+
+            const player = document.getElementById('site-live-player');
+            const canvas = document.getElementById('stream-canvas');
+            const placeholder = document.getElementById('stream-placeholder');
+
+            player.pause();
+            player.srcObject = null;
+            player.classList.add('hidden');
+            canvas.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+
+            isBroadcasting = false;
+            updateLiveBadge(false);
+
+            const studioBtn = document.getElementById('start-broadcasting-btn');
+            const studioIndicator = document.getElementById('recording-indicator');
+            if (studioBtn) {
+                studioBtn.className = "bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow-lg transition flex items-center gap-2";
+                studioBtn.innerHTML = `<i data-lucide="radio" class="w-4 h-4"></i> Démarrer la Diffusion`;
+            }
+            if (studioIndicator) {
+                studioIndicator.classList.add('hidden');
+            }
+
+            safeInitIcons();
+            showNotification("Le direct a été arrêté.", "info");
+        }
+
+        // --- GESTION DE L'ENREGISTREMENT ET STOCKAGE DANS LA MÉDIATHÈQUE ---
+        function toggleRecording() {
+            if (!isRecording) {
+                startRecording();
+            } else {
+                stopRecording();
+            }
+        }
+
+        function startRecording() {
+            let streamToRecord = null;
+            const canvas = document.getElementById('stream-canvas');
+
+            if (localStream) {
+                streamToRecord = localStream;
+            } else if (isSimulatedCanvasActive && canvas) {
+                streamToRecord = canvas.captureStream(30);
+            }
+
+            if (!streamToRecord) {
+                showNotification("Veuillez d'abord démarrer un direct (ou la caméra) pour enregistrer.", "warning");
+                return;
+            }
+
+            try {
+                recordedChunks = [];
+                const options = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+                    ? { mimeType: 'video/webm;codecs=vp9' }
+                    : { mimeType: 'video/webm' };
+
+                mediaRecorder = new MediaRecorder(streamToRecord, options);
+
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data && event.data.size > 0) {
+                        recordedChunks.push(event.data);
+                    }
+                };
+
+                mediaRecorder.onstop = exportAndSaveVideoToMediaLibrary;
+
+                mediaRecorder.start(1000);
+                isRecording = true;
+                recordingSeconds = 0;
+
+                document.getElementById('recording-badge-player').classList.remove('hidden');
+                recordingTimer = setInterval(() => {
+                    recordingSeconds++;
+                    const mins = String(Math.floor(recordingSeconds / 60)).padStart(2, '0');
+                    const secs = String(recordingSeconds % 60).padStart(2, '0');
+                    document.getElementById('recording-timer-display').textContent = `${mins}:${secs}`;
+                }, 1000);
+
+                updateRecordingUI(true);
+                showNotification("Enregistrement du culte démarré !", "success");
+            } catch (e) {
+                console.error("Erreur enregistrement:", e);
+                showNotification("Impossible d'initialiser l'enregistreur sur ce navigateur.", "warning");
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+            isRecording = false;
+
+            if (recordingTimer) {
+                clearInterval(recordingTimer);
+                recordingTimer = null;
+            }
+
+            document.getElementById('recording-badge-player').classList.add('hidden');
+            updateRecordingUI(false);
+            showNotification("Enregistrement terminé ! Sauvegarde dans la Médiathèque...", "info");
+        }
+
+        function updateRecordingUI(active) {
+            const btnPlayer = document.getElementById('record-btn-player');
+            const btnStudio = document.getElementById('studio-record-btn');
+
+            if (active) {
+                if (btnPlayer) {
+                    btnPlayer.className = "bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-xl border border-red-500 transition flex items-center gap-1.5 animate-pulse";
+                    btnPlayer.innerHTML = `<i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i> Arrêter REC`;
+                }
+                if (btnStudio) {
+                    btnStudio.className = "bg-red-600 text-white px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 border border-red-500 transition animate-pulse";
+                    btnStudio.innerHTML = `<i data-lucide="square" class="w-4 h-4 fill-current"></i> Arrêter REC`;
+                }
+            } else {
+                if (btnPlayer) {
+                    btnPlayer.className = "bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700 transition flex items-center gap-1.5";
+                    btnPlayer.innerHTML = `<i data-lucide="circle-dot" class="w-3.5 h-3.5 text-red-500"></i> Enregistrer`;
+                }
+                if (btnStudio) {
+                    btnStudio.className = "bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 border border-slate-700 transition";
+                    btnStudio.innerHTML = `<i data-lucide="circle-dot" class="w-4 h-4 text-red-500"></i> Enregistrer`;
+                }
+            }
+            safeInitIcons();
+        }
+
+        // Sauvegarder la vidéo dans la Médiathèque et déclencher le téléchargement
+        function exportAndSaveVideoToMediaLibrary() {
+            if (recordedChunks.length === 0) return;
+
+            const blob = new Blob(recordedChunks, { type: 'video/webm' });
+            const videoUrl = URL.createObjectURL(blob);
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const dateStr = now.toLocaleDateString();
+
+            const replaysGrid = document.getElementById('replays-grid');
+            const card = document.createElement('div');
+            card.className = "bg-slate-800 rounded-2xl overflow-hidden border border-emerald-500/50 shadow-xl group hover:border-emerald-400 transition animate-fade-in relative";
+            card.innerHTML = `
+                <button onclick="deleteReplay(this)" title="Supprimer ce replay" class="absolute top-3 right-3 z-20 bg-red-600/80 hover:bg-red-600 text-white p-2 rounded-xl transition shadow-lg backdrop-blur">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+                <div class="relative aspect-video bg-black overflow-hidden">
+                    <video src="${videoUrl}" class="w-full h-full object-cover"></video>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                    <span class="absolute top-3 left-3 bg-emerald-500 text-slate-950 font-bold text-[10px] uppercase px-2.5 py-1 rounded-md flex items-center gap-1">
+                        <i data-lucide="check-circle-2" class="w-3 h-3"></i> Enregistré Aujourd'hui
+                    </span>
+                    <button onclick="playSavedVideo('${videoUrl}', 'Culte enregistré le ${dateStr} à ${timeStr}')" class="absolute inset-0 m-auto w-12 h-12 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center shadow-2xl hover:scale-110 transition">
+                        <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+                    </button>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                        <span class="flex items-center gap-1 text-emerald-400 font-semibold"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ${dateStr} à ${timeStr}</span>
+                        <span class="text-slate-400 font-mono">${recordingSeconds}s</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2 group-hover:text-emerald-400 transition">Direct du Culte (Enregistrement Session)</h3>
+                    <p class="text-slate-400 text-xs mb-4">Capturé en direct sur le site web de CER Ouezzinville Nord.</p>
+                    <div class="flex items-center gap-2 border-t border-slate-700/80 pt-3">
+                        <button onclick="playSavedVideo('${videoUrl}', 'Culte enregistré le ${dateStr}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 rounded-xl transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="play" class="w-3.5 h-3.5"></i> Revoir
+                        </button>
+                        <a href="${videoUrl}" download="Direct_Temple_Philadelphie_${dateStr}.webm" class="bg-slate-700 hover:bg-slate-600 text-white p-2 rounded-xl transition" title="Télécharger la vidéo">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            `;
+            
+            replaysGrid.prepend(card);
+            savedReplaysCount++;
+            document.getElementById('replays-count').textContent = savedReplaysCount;
+            document.getElementById('session-recording-alert').classList.remove('hidden');
+
+            safeInitIcons();
+            showNotification("Direct enregistré et stocké avec succès dans la Médiathèque !", "success");
+        }
+
+        // Commutation des onglets de la Médiathèque
+        function switchMediaTab(tab) {
+            const replaysTab = document.getElementById('media-tab-replays');
+            const photosTab = document.getElementById('media-tab-photos');
+            const btnReplays = document.getElementById('tab-btn-replays');
+            const btnPhotos = document.getElementById('tab-btn-photos');
+
+            if (tab === 'replays') {
+                replaysTab.classList.remove('hidden');
+                photosTab.classList.add('hidden');
+                btnReplays.className = "px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow";
+                btnPhotos.className = "px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-2";
+            } else {
+                photosTab.classList.remove('hidden');
+                replaysTab.classList.add('hidden');
+                btnPhotos.className = "px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow";
+                btnReplays.className = "px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-2";
+            }
+        }
+
+        // Lecture d'une vidéo Replay
+        function playSampleVideo(btn, title, url) {
+            playSavedVideo(url, title);
+        }
+
+        function playSavedVideo(url, title) {
+            const modal = document.getElementById('video-modal');
+            const player = document.getElementById('modal-video-player');
+            const titleElem = document.getElementById('video-modal-title');
+
+            titleElem.innerHTML = `<i data-lucide="play-circle" class="w-5 h-5 text-amber-400"></i> ${escapeHtml(title)}`;
+            player.src = url;
+            modal.classList.remove('hidden');
+            player.play().catch(e => console.log(e));
+            safeInitIcons();
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('video-modal');
+            const player = document.getElementById('modal-video-player');
+            player.pause();
+            player.src = "";
+            modal.classList.add('hidden');
+        }
+
+        // Filtre des photos de la galerie
+        function filterPhotos(category) {
+            const items = document.querySelectorAll('.photo-item');
+            const buttons = document.querySelectorAll('.photo-filter-btn');
+
+            buttons.forEach(btn => {
+                btn.className = "photo-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-medium transition";
+            });
+            event.target.className = "photo-filter-btn px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold transition";
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Lightbox Photo
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        // Modale d'ajout de photo
+        function openAddPhotoModal() {
+            document.getElementById('add-photo-modal').classList.remove('hidden');
+        }
+
+        function closeAddPhotoModal() {
+            document.getElementById('add-photo-modal').classList.add('hidden');
+        }
+
+        function handlePhotoUpload(event) {
+            event.preventDefault();
+            const title = document.getElementById('photo-title-input').value.trim();
+            const category = document.getElementById('photo-category-input').value;
+            const fileInput = document.getElementById('photo-file-input');
+
+            if (!fileInput.files || !fileInput.files[0]) {
+                showNotification("Veuillez sélectionner une image.", "warning");
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                const src = e.target.result;
+                const grid = document.getElementById('photos-grid');
+                const photoDiv = document.createElement('div');
+                photoDiv.className = `photo-item ${category} relative aspect-square bg-slate-800 rounded-2xl overflow-hidden border border-amber-500/50 group cursor-pointer animate-fade-in`;
+                photoDiv.onclick = function() { openLightbox(src, title); };
+                photoDiv.innerHTML = `
+                    <img src="${src}" alt="${escapeHtml(title)}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <button onclick="deletePhoto(event, this)" title="Supprimer cette photo" class="absolute top-2 right-2 z-20 bg-red-600/90 hover:bg-red-600 text-white p-1.5 rounded-lg transition shadow-md opacity-90 hover:opacity-100">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition p-3 flex flex-col justify-end">
+                        <span class="text-xs font-bold text-white">${escapeHtml(title)}</span>
+                        <span class="text-[10px] text-amber-400 uppercase">${category}</span>
+                    </div>
+                `;
+                grid.prepend(photoDiv);
+                closeAddPhotoModal();
+                safeInitIcons();
+                showNotification("Nouvelle photo publiée dans la galerie !", "success");
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        // Jouer un son d'ambiance du culte
+        async function toggleAudioPlayer() {
+            const btn = document.getElementById('audio-toggle-btn');
+            
+            if (!audioContext) {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    audioContext = new AudioCtx();
+                    
+                    if (audioContext.state === 'suspended') {
+                        await audioContext.resume();
+                    }
+
+                    const audioOscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    audioOscillator.type = 'sine';
+                    audioOscillator.frequency.setValueAtTime(220, audioContext.currentTime);
+                    gainNode.gain.setValueAtTime(0.08, audioContext.currentTime);
+                    
+                    audioOscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    audioOscillator.start();
+
+                    btn.innerHTML = `<i data-lucide="volume-x" class="w-3.5 h-3.5 text-red-400"></i> Couper le Son`;
+                    showNotification("Audio du direct activé !", "success");
+                } catch(e) {
+                    showNotification("Impossible de démarrer l'audio.", "warning");
+                }
+            } else {
+                if (audioContext.state !== 'closed') {
+                    audioContext.close();
+                }
+                audioContext = null;
+                btn.innerHTML = `<i data-lucide="volume-2" class="w-3.5 h-3.5 text-amber-400"></i> Activer le Son`;
+                showNotification("Audio coupé.", "info");
+            }
+            safeInitIcons();
+        }
+
+        // Gestion du Tchat en direct
+        function sendChatMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const chatMessages = document.getElementById('chat-messages');
+            const msgBox = document.createElement('div');
+            msgBox.className = "bg-amber-500/10 p-2.5 rounded-xl border border-amber-500/30 transition-all";
+            msgBox.innerHTML = `
+                <span class="font-bold text-amber-400">Vous :</span>
+                <p class="text-slate-200 mt-0.5">${escapeHtml(message)}</p>
+            `;
+            chatMessages.appendChild(msgBox);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            input.value = '';
+        }
+
+        // Sécurisation XSS
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        // Gestion du formulaire de prières
+        function handlePrayerSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('prayer-name').value.trim();
+            const text = document.getElementById('prayer-text').value.trim();
+            const isPrivate = document.getElementById('prayer-private').checked;
+
+            if (!name || !text) {
+                showNotification("Veuillez remplir tous les champs.", "warning");
+                return;
+            }
+
+            if (isPrivate) {
+                const pastorPhone = "22676753035";
+                const formattedMessage = `*DEMANDE DE PRIÈRE CONFIDENTIELLE*\n----------------------------------\n*De :* ${name}\n*Sujet :* ${text}\n----------------------------------\n_Envoyé depuis le site Temple Philadelphie_`;
+                const whatsappUrl = `https://wa.me/${pastorPhone}?text=${encodeURIComponent(formattedMessage)}`;
+                
+                showNotification("Redirection vers le WhatsApp du Pasteur...", "success");
+                setTimeout(() => window.open(whatsappUrl, '_blank'), 800);
+            } else {
+                const list = document.getElementById('prayer-list');
+                const card = document.createElement('div');
+                card.className = "bg-slate-50 p-5 rounded-2xl border border-slate-200";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="font-bold text-slate-800 text-sm">${escapeHtml(name)}</span>
+                        <span class="text-xs text-slate-400">À l'instant</span>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-3">${escapeHtml(text)}</p>
+                    <button onclick="prayCount(this)" class="text-xs font-semibold text-church-600 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                        <i data-lucide="heart" class="w-3.5 h-3.5"></i> J'ai prié pour ceci (<span class="count">1</span>)
+                    </button>
+                `;
+                list.prepend(card);
+                safeInitIcons();
+                showNotification("Sujet publié sur le mur public.", "success");
+            }
+
+            document.getElementById('prayer-form').reset();
+        }
+
+        function prayCount(btn) {
+            const countSpan = btn.querySelector('.count');
+            let count = parseInt(countSpan.textContent) || 0;
+            countSpan.textContent = count + 1;
+            btn.classList.remove('bg-blue-50');
+            btn.classList.add('bg-blue-200', 'text-church-700');
+            showNotification("Merci pour votre soutien dans la prière.", "success");
+        }
+
+        // Modale des Dons
+        function openDonateModal() {
+            document.getElementById('donate-modal').classList.remove('hidden');
+        }
+
+        function closeDonateModal() {
+            document.getElementById('donate-modal').classList.add('hidden');
+        }
+
+        function setAmount(amount) {
+            document.getElementById('donation-amount').value = amount;
+        }
+
+        function processDonation(event) {
+            event.preventDefault();
+            const amount = document.getElementById('donation-amount').value;
+            const type = document.getElementById('donation-type').value;
+            
+            closeDonateModal();
+            showNotification(`Initialisation du don de ${amount} FCFA pour (${type})...`, "success");
+        }
+    </script>
+</body>
+</html>
